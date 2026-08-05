@@ -4,10 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KTech Learning Platform</title>
+
+    <!-- ===== GOOGLE ANALYTICS (GA4) ===== -->
+    <!-- Replace G-XXXXXXXXXX with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0PR77PJCF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-S0PR77PJCF');
+    </script>
+
+    <!-- ===== FIREBASE (for cross-device sync) ===== -->
+    <!-- Replace the config below with your own Firebase project config -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js">
+    </script>
+
+    <!-- ===== FONTS & ICONS ===== -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
     <style>
         /* ========== CSS Variables / Theme ========== */
         :root {
@@ -25,7 +46,6 @@
             --nav-bg: rgba(255, 255, 255, 0.85);
             --border: #e0e0e0;
             --gradient: linear-gradient(135deg, #6C63FF, #FF6584);
-            --glass: rgba(255, 255, 255, 0.7);
             --gold: #c9a84c;
             --gold-light: #f0e0b0;
             --gold-dark: #a8892f;
@@ -38,7 +58,6 @@
             --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
             --nav-bg: rgba(20, 20, 40, 0.9);
             --border: #2a2a4a;
-            --glass: rgba(30, 30, 60, 0.7);
         }
         * {
             margin: 0;
@@ -119,6 +138,7 @@
             align-items: center;
             gap: 8px;
             list-style: none;
+            flex-wrap: wrap;
         }
         .nav-links li a {
             padding: 8px 16px;
@@ -229,7 +249,6 @@
             transform: none !important;
         }
 
-        /* ========== Mobile Menu ========== */
         .menu-toggle {
             display: none;
             background: none;
@@ -259,7 +278,7 @@
             }
         }
 
-        /* ========== Landing Hero ========== */
+        /* ========== Hero ========== */
         .hero {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -303,11 +322,6 @@
             color: var(--text-light);
             margin: 0;
         }
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
         .hero-visual .illustration {
             width: 100%;
             max-width: 500px;
@@ -319,7 +333,6 @@
             justify-content: center;
             font-size: 8rem;
             color: rgba(255, 255, 255, 0.2);
-            position: relative;
             animation: float 6s ease-in-out infinite;
             box-shadow: 0 30px 80px rgba(108, 99, 255, 0.25);
         }
@@ -382,7 +395,7 @@
             font-size: 0.95rem;
         }
 
-        /* ========== Social Channels ========== */
+        /* ========== Social Bar ========== */
         .social-bar {
             display: flex;
             justify-content: center;
@@ -423,7 +436,7 @@
             color: #ffffff;
         }
 
-        /* ========== Courses Grid ========== */
+        /* ========== Courses ========== */
         .courses-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -516,16 +529,8 @@
             background: #22c55e;
             color: #fff;
         }
-        .badge-incomplete {
-            background: #ef4444;
-            color: #fff;
-        }
         .badge-locked {
             background: #f59e0b;
-            color: #fff;
-        }
-        .badge-enrolled {
-            background: var(--primary);
             color: #fff;
         }
 
@@ -689,9 +694,6 @@
             max-width: 300px;
             margin-top: 4px;
         }
-        .lesson-item .lesson-notes strong {
-            color: var(--text);
-        }
         .course-locked-msg {
             text-align: center;
             padding: 40px 20px;
@@ -783,11 +785,8 @@
             font-size: 1.4rem;
             margin-bottom: 8px;
         }
-        .quiz-login-required p {
-            color: var(--text-light);
-        }
 
-        /* ========== Notes (student) ========== */
+        /* ========== Notes ========== */
         .notes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -853,7 +852,7 @@
             resize: vertical;
         }
 
-        /* ========== CERTIFICATE — Professional ========== */
+        /* ========== Certificate ========== */
         .certificates-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -919,7 +918,6 @@
             margin-right: 16px;
         }
 
-        /* Professional Certificate Viewer */
         .certificate-viewer-overlay {
             position: fixed;
             inset: 0;
@@ -1077,29 +1075,8 @@
             margin-top: 20px;
             flex-wrap: wrap;
         }
-        @media (max-width: 600px) {
-            .certificate-viewer {
-                padding: 20px 16px;
-            }
-            .certificate-viewer .cert-inner {
-                padding: 24px 14px 20px;
-            }
-            .certificate-viewer .cert-inner h1 {
-                font-size: 1.6rem;
-            }
-            .certificate-viewer .cert-inner .student-name {
-                font-size: 1.8rem;
-            }
-            .certificate-viewer .cert-inner .footer-row {
-                flex-direction: column;
-                align-items: center;
-            }
-            .certificate-viewer .cert-inner .footer-row .cert-id {
-                text-align: center;
-            }
-        }
 
-        /* ========== AUTH MODAL — MOUNTAIN THEME ========== */
+        /* ========== Auth Modal (Mountain theme) ========== */
         .auth-overlay {
             position: fixed;
             inset: 0;
@@ -1173,9 +1150,6 @@
             flex-direction: column;
             align-items: flex-start;
             width: 100%;
-        }
-        .auth-modal .form-group label {
-            display: none;
         }
         .auth-modal .form-group input {
             width: 100%;
@@ -1287,18 +1261,8 @@
         #nameGroup {
             display: none;
         }
-        @media (max-width: 480px) {
-            .auth-modal {
-                padding: 2rem 1.5rem;
-            }
-            .auth-options {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.6rem;
-            }
-        }
 
-        /* ========== ADMIN ========== */
+        /* ========== Admin ========== */
         .admin-login-overlay {
             position: fixed;
             inset: 0;
@@ -1426,12 +1390,6 @@
         .admin-section .admin-form textarea:focus {
             border-color: var(--primary);
         }
-        .admin-lesson-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 12px;
-        }
         .admin-lesson-item {
             display: flex;
             justify-content: space-between;
@@ -1442,6 +1400,7 @@
             border: 1px solid var(--border);
             flex-wrap: wrap;
             gap: 8px;
+            margin-top: 8px;
         }
         .admin-lesson-item .info {
             display: flex;
@@ -1460,17 +1419,12 @@
             gap: 6px;
             flex-wrap: wrap;
         }
-        .admin-quiz-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 12px;
-        }
         .admin-quiz-item {
             padding: 14px 16px;
             background: var(--bg);
             border-radius: 10px;
             border: 1px solid var(--border);
+            margin-top: 8px;
         }
         .admin-quiz-item .q-text {
             font-weight: 500;
@@ -1685,7 +1639,7 @@
 </head>
 <body>
 
-    <!-- ========== NAVBAR ========== -->
+    <!-- ===== NAVBAR ===== -->
     <nav class="navbar" id="navbar">
         <div class="nav-brand">
             <i class="fas fa-graduation-cap"></i>
@@ -1711,13 +1665,13 @@
         </div>
     </nav>
 
-    <!-- ========== TOAST ========== -->
+    <!-- ===== TOAST ===== -->
     <div class="toast" id="toast">
         <i class="fas fa-check-circle"></i>
         <span id="toastMsg">Success</span>
     </div>
 
-    <!-- ========== AUTH MODAL ========== -->
+    <!-- ===== AUTH MODAL ===== -->
     <div class="auth-overlay" id="authOverlay">
         <div class="auth-modal">
             <button class="close-auth" id="closeAuth"><i class="fas fa-times"></i></button>
@@ -1751,7 +1705,7 @@
         </div>
     </div>
 
-    <!-- ========== ADMIN LOGIN OVERLAY ========== -->
+    <!-- ===== ADMIN LOGIN OVERLAY ===== -->
     <div class="admin-login-overlay" id="adminLoginOverlay">
         <div class="admin-login-box">
             <h2><i class="fas fa-crown"></i> Admin</h2>
@@ -1762,7 +1716,7 @@
         </div>
     </div>
 
-    <!-- ========== LANDING PAGE ========== -->
+    <!-- ===== LANDING ===== -->
     <section class="page-section active" id="page-landing">
         <div class="hero">
             <div class="hero-content">
@@ -1785,7 +1739,7 @@
             </div>
         </div>
 
-        <div style="margin-top: 80px;">
+        <div style="margin-top:80px;">
             <h2 class="section-title">Why <span class="highlight">KTech</span>?</h2>
             <p class="section-subtitle">Everything you need to become a confident developer</p>
             <div class="features-grid">
@@ -1822,7 +1776,7 @@
             </div>
         </div>
 
-        <div style="margin-top: 60px;">
+        <div style="margin-top:60px;">
             <h2 class="section-title">Connect With <span class="highlight">Us</span></h2>
             <p class="section-subtitle">Follow us on social media for updates and more content</p>
             <div class="social-bar">
@@ -1832,14 +1786,14 @@
             </div>
         </div>
 
-        <div style="margin-top: 80px;">
+        <div style="margin-top:80px;">
             <h2 class="section-title">Explore <span class="highlight">Courses</span></h2>
             <p class="section-subtitle">Pick a course and start learning today</p>
             <div class="courses-grid" id="previewCourses"></div>
         </div>
     </section>
 
-    <!-- ========== DASHBOARD ========== -->
+    <!-- ===== DASHBOARD ===== -->
     <section class="page-section" id="page-dashboard">
         <div class="dashboard-grid">
             <aside class="dashboard-sidebar" id="dashSidebar">
@@ -1872,7 +1826,7 @@
         </div>
     </section>
 
-    <!-- ========== COURSES PAGE ========== -->
+    <!-- ===== COURSES ===== -->
     <section class="page-section" id="page-courses">
         <h2 class="section-title">All <span class="highlight">Courses</span></h2>
         <p class="section-subtitle">Choose a course and begin your learning path</p>
@@ -1883,7 +1837,7 @@
         </div>
     </section>
 
-    <!-- ========== QUIZ PAGE ========== -->
+    <!-- ===== QUIZ ===== -->
     <section class="page-section" id="page-quiz">
         <h2 class="section-title">Knowledge <span class="highlight">Quiz</span></h2>
         <p class="section-subtitle">Test what you've learned so far</p>
@@ -1903,7 +1857,7 @@
         </div>
     </section>
 
-    <!-- ========== NOTES PAGE ========== -->
+    <!-- ===== NOTES ===== -->
     <section class="page-section" id="page-notes">
         <h2 class="section-title">My <span class="highlight">Notes</span></h2>
         <p class="section-subtitle">Save your thoughts, summaries, and code snippets</p>
@@ -1915,14 +1869,14 @@
         <div class="notes-grid" id="notesGrid"></div>
     </section>
 
-    <!-- ========== CERTIFICATE PAGE ========== -->
+    <!-- ===== CERTIFICATE ===== -->
     <section class="page-section" id="page-certificate">
         <h2 class="section-title">Your <span class="highlight">Certificates</span></h2>
         <p class="section-subtitle">Earn a professional certificate for each course you complete</p>
         <div id="certificatesContainer" class="certificates-container"></div>
     </section>
 
-    <!-- ========== CERTIFICATE VIEWER OVERLAY ========== -->
+    <!-- ===== CERTIFICATE VIEWER ===== -->
     <div class="certificate-viewer-overlay" id="certViewerOverlay">
         <div class="certificate-viewer" id="certViewer">
             <button class="close-cert" id="closeCertViewer"><i class="fas fa-times"></i></button>
@@ -1954,7 +1908,7 @@
         </div>
     </div>
 
-    <!-- ========== ADMIN PAGE ========== -->
+    <!-- ===== ADMIN ===== -->
     <section class="page-section" id="page-admin">
         <div id="adminPanel" class="admin-panel">
             <div class="admin-header">
@@ -2023,25 +1977,70 @@
         </div>
     </section>
 
-    <!-- ========== JAVASCRIPT ========== -->
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT                                                    -->
+    <!-- ============================================================ -->
     <script>
-        // =====================================================================
-        // DATA — with REAL YouTube video IDs for each topic
-        // =====================================================================
+        // ================================================================
+        // 1. GOOGLE ANALYTICS HELPERS
+        // ================================================================
+        function trackPageView(pageName) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'page_view', {
+                    page_title: pageName,
+                    page_path: '/' + pageName
+                });
+            }
+        }
+
+        function trackEvent(eventName, eventParams = {}) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, eventParams);
+            }
+        }
+
+        // ================================================================
+        // 2. FIREBASE CONFIG — REPLACE WITH YOUR OWN
+        // ================================================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let firebaseEnabled = false;
+        let firebaseDb = null;
+        try {
+            const app = firebase.initializeApp(firebaseConfig);
+            firebaseDb = firebase.database();
+            firebaseEnabled = true;
+            console.log('✅ Firebase connected');
+        } catch (e) {
+            console.warn('⚠️ Firebase not configured – using localStorage fallback');
+            firebaseEnabled = false;
+        }
+
+        // ================================================================
+        // 3. DEFAULT DATA
+        // ================================================================
         const DEFAULT_COURSES = [{
             id: 'html',
             title: 'HTML Mastery',
             icon: 'fa-brands fa-html5',
             color: '#e34f26',
             lessons: [
-                { id: 0, title: 'HTML Basics', video: 'https://www.youtube.com/embed/kUMe1FH4CHE', pdf: '',
-                    pdfUrl: '', notes: '' },
-                { id: 1, title: 'Forms & Inputs', video: 'https://www.youtube.com/embed/fNcJuPIZ2WE', pdf: '',
-                    pdfUrl: '', notes: '' },
-                { id: 2, title: 'Semantic HTML', video: 'https://www.youtube.com/embed/ZThq93Yuwd0', pdf: '',
-                    pdfUrl: '', notes: '' },
-                { id: 3, title: 'HTML5 APIs', video: 'https://www.youtube.com/embed/ecT42O6I_WI', pdf: '',
-                    pdfUrl: '', notes: '' },
+                { id: 0, title: 'HTML Basics', video: 'https://www.youtube.com/embed/kUMe1FH4CHE', pdfUrl: '',
+                    notes: '' },
+                { id: 1, title: 'Forms & Inputs', video: 'https://www.youtube.com/embed/fNcJuPIZ2WE', pdfUrl: '',
+                    notes: '' },
+                { id: 2, title: 'Semantic HTML', video: 'https://www.youtube.com/embed/ZThq93Yuwd0', pdfUrl: '',
+                    notes: '' },
+                { id: 3, title: 'HTML5 APIs', video: 'https://www.youtube.com/embed/ecT42O6I_WI', pdfUrl: '',
+                    notes: '' },
             ]
         }, {
             id: 'css',
@@ -2050,13 +2049,13 @@
             color: '#264de4',
             lessons: [
                 { id: 0, title: 'Selectors & Box Model', video: 'https://www.youtube.com/embed/Ww6j4WpQm7s',
-                    pdf: '', pdfUrl: '', notes: '' },
-                { id: 1, title: 'Flexbox & Grid', video: 'https://www.youtube.com/embed/3YW65K6LcF4', pdf: '',
                     pdfUrl: '', notes: '' },
-                { id: 2, title: 'Animations', video: 'https://www.youtube.com/embed/YszONjKpgg4', pdf: '',
-                    pdfUrl: '', notes: '' },
-                { id: 3, title: 'Responsive Design', video: 'https://www.youtube.com/embed/srvUrASNj0s', pdf: '',
-                    pdfUrl: '', notes: '' },
+                { id: 1, title: 'Flexbox & Grid', video: 'https://www.youtube.com/embed/3YW65K6LcF4', pdfUrl: '',
+                    notes: '' },
+                { id: 2, title: 'Animations', video: 'https://www.youtube.com/embed/YszONjKpgg4', pdfUrl: '',
+                    notes: '' },
+                { id: 3, title: 'Responsive Design', video: 'https://www.youtube.com/embed/srvUrASNj0s', pdfUrl: '',
+                    notes: '' },
             ]
         }, {
             id: 'js',
@@ -2065,13 +2064,13 @@
             color: '#f7df1e',
             lessons: [
                 { id: 0, title: 'Variables & Data Types', video: 'https://www.youtube.com/embed/W6NZfCO5SIk',
-                    pdf: '', pdfUrl: '', notes: '' },
-                { id: 1, title: 'Functions & Scope', video: 'https://www.youtube.com/embed/1Rq_6HfR5j8', pdf: '',
                     pdfUrl: '', notes: '' },
-                { id: 2, title: 'DOM Manipulation', video: 'https://www.youtube.com/embed/0ik6X4DJgOk', pdf: '',
-                    pdfUrl: '', notes: '' },
-                { id: 3, title: 'Events & Async', video: 'https://www.youtube.com/embed/nZ1FYKB2-9o', pdf: '',
-                    pdfUrl: '', notes: '' },
+                { id: 1, title: 'Functions & Scope', video: 'https://www.youtube.com/embed/1Rq_6HfR5j8', pdfUrl: '',
+                    notes: '' },
+                { id: 2, title: 'DOM Manipulation', video: 'https://www.youtube.com/embed/0ik6X4DJgOk', pdfUrl: '',
+                    notes: '' },
+                { id: 3, title: 'Events & Async', video: 'https://www.youtube.com/embed/nZ1FYKB2-9o', pdfUrl: '',
+                    notes: '' },
             ]
         }];
 
@@ -2122,9 +2121,9 @@
             ]
         };
 
-        // =====================================================================
-        // STATE
-        // =====================================================================
+        // ================================================================
+        // 4. STATE
+        // ================================================================
         let state = {
             user: null,
             enrolled: [],
@@ -2144,72 +2143,81 @@
             completedCourses: [],
         };
 
-        // =====================================================================
-        // DOM REFS
-        // =====================================================================
-        const $ = (s) => document.querySelector(s);
-        const $$ = (s) => document.querySelectorAll(s);
-
-        // =====================================================================
-        // INIT
-        // =====================================================================
-        function init() {
-            loadState();
-            if (!state.courses || state.courses.length === 0) {
-                state.courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
+        // ================================================================
+        // 5. LOAD / SAVE (Firebase + localStorage fallback)
+        // ================================================================
+        function loadState() {
+            if (firebaseEnabled) {
+                return firebaseDb.ref('ktechData').once('value').then(snapshot => {
+                    const data = snapshot.val();
+                    if (data) {
+                        state = { ...state, ...data };
+                        if (!state.courses) state.courses = [];
+                        if (!state.quizzes) state.quizzes = {};
+                        if (!state.watchedLessons) state.watchedLessons = {};
+                        if (!state.completedCourses) state.completedCourses = [];
+                        saveState();
+                    } else {
+                        initializeDefaults();
+                        saveState();
+                    }
+                    return true;
+                }).catch(err => {
+                    console.warn('Firebase load failed, using localStorage', err);
+                    loadFromLocalStorage();
+                    return false;
+                });
+            } else {
+                loadFromLocalStorage();
+                return Promise.resolve(false);
             }
-            if (!state.quizzes || Object.keys(state.quizzes).length === 0) {
-                state.quizzes = JSON.parse(JSON.stringify(DEFAULT_QUIZZES));
-            }
-            if (!state.watchedLessons) state.watchedLessons = {};
-            if (!state.completedCourses) state.completedCourses = [];
-            state.courses.forEach(c => {
-                if (!state.watchedLessons[c.id]) {
-                    state.watchedLessons[c.id] = new Array(c.lessons.length).fill(false);
-                }
-                if (!state.progress[c.id]) {
-                    state.progress[c.id] = new Array(c.lessons.length).fill(false);
-                }
-            });
-
-            applyTheme();
-            renderPreviewCourses();
-            renderAllCourses();
-            renderNotes();
-            updateDashboard();
-            renderCertificates();
-            setupEventListeners();
-            updateNavAuth();
-            renderQuizSelection();
-            updateAdminUI();
-            updateHeroStats();
-            checkQuizAccess();
-            navigateTo('landing');
-            checkAdminStatus();
         }
 
-        // =====================================================================
-        // LOCAL STORAGE
-        // =====================================================================
-        function loadState() {
+        function loadFromLocalStorage() {
             try {
                 const saved = localStorage.getItem('ktech_state');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     state = { ...state, ...parsed };
+                } else {
+                    initializeDefaults();
                 }
-            } catch (_) {}
+            } catch (_) {
+                initializeDefaults();
+            }
         }
 
         function saveState() {
             try {
                 localStorage.setItem('ktech_state', JSON.stringify(state));
             } catch (_) {}
+
+            if (firebaseEnabled) {
+                const dataToSync = {
+                    courses: state.courses,
+                    quizzes: state.quizzes,
+                };
+                firebaseDb.ref('ktechData').update(dataToSync).catch(err => {
+                    console.warn('Firebase save error:', err);
+                });
+            }
         }
 
-        // =====================================================================
-        // THEME
-        // =====================================================================
+        function initializeDefaults() {
+            state.courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
+            state.quizzes = JSON.parse(JSON.stringify(DEFAULT_QUIZZES));
+            state.watchedLessons = {};
+            state.completedCourses = [];
+            state.courses.forEach(c => {
+                if (!state.watchedLessons[c.id]) {
+                    state.watchedLessons[c.id] = new Array(c.lessons.length).fill(false);
+                }
+            });
+        }
+
+        // ================================================================
+        // 6. THEME
+        // ================================================================
         function applyTheme() {
             const dark = state.darkMode;
             document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -2225,9 +2233,9 @@
             saveState();
         }
 
-        // =====================================================================
-        // NAVIGATION
-        // =====================================================================
+        // ================================================================
+        // 7. NAVIGATION (with GA tracking)
+        // ================================================================
         function navigateTo(page) {
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
             const target = document.getElementById('page-' + page);
@@ -2238,6 +2246,11 @@
             });
 
             state.currentPage = page;
+
+            // Track page view in Google Analytics
+            trackPageView(page);
+
+            // Refresh content based on page
             if (page === 'dashboard') updateDashboard();
             if (page === 'courses') renderAllCourses();
             if (page === 'notes') renderNotes();
@@ -2250,9 +2263,9 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // =====================================================================
-        // AUTH
-        // =====================================================================
+        // ================================================================
+        // 8. AUTH
+        // ================================================================
         function openAuth(mode = 'login') {
             state.authMode = mode;
             const overlay = document.getElementById('authOverlay');
@@ -2313,6 +2326,7 @@
                         state.watchedLessons[c.id] = new Array(c.lessons.length).fill(false);
                     }
                 });
+                trackEvent('register', { method: 'email' });
                 showToast('Account created! Welcome to KTech 🎉', 'success');
             } else {
                 if (!state.user) {
@@ -2329,6 +2343,7 @@
                 } else {
                     state.user.email = email;
                 }
+                trackEvent('login', { method: 'email' });
                 showToast('Welcome back, ' + state.user.name + '!', 'success');
             }
 
@@ -2349,6 +2364,7 @@
             saveState();
             updateNavAuth();
             navigateTo('landing');
+            trackEvent('logout');
             showToast('Logged out successfully', 'success');
         }
 
@@ -2363,9 +2379,9 @@
             }
         }
 
-        // =====================================================================
-        // ADMIN
-        // =====================================================================
+        // ================================================================
+        // 9. ADMIN
+        // ================================================================
         const ADMIN_PASSWORD = 'admin123';
 
         function checkAdminStatus() {
@@ -2393,6 +2409,7 @@
                 localStorage.setItem('ktech_admin', 'true');
                 closeAdminLogin();
                 updateAdminUI();
+                trackEvent('admin_login');
                 showToast('Admin access granted', 'success');
                 navigateTo('admin');
             } else {
@@ -2406,6 +2423,7 @@
             state.adminLoggedIn = false;
             localStorage.removeItem('ktech_admin');
             updateAdminUI();
+            trackEvent('admin_logout');
             showToast('Admin logged out', 'success');
             navigateTo('landing');
         }
@@ -2469,9 +2487,9 @@
             const course = state.courses.find(c => c.id === courseId);
             if (!course) return;
             course.lessons[lessonIdx].pdfUrl = url;
-            course.lessons[lessonIdx].pdf = url ? url.split('/').pop() : '';
             saveState();
             renderAdminLessonPdfList();
+            trackEvent('update_lesson_pdf', { course: courseId, lesson: lessonIdx });
             showToast('PDF URL updated!', 'success');
         }
 
@@ -2507,6 +2525,7 @@
             course.lessons[lessonIdx].notes = notes;
             saveState();
             renderAdminLessonNotesList();
+            trackEvent('update_lesson_notes', { course: courseId, lesson: lessonIdx });
             showToast('Lesson notes updated!', 'success');
         }
 
@@ -2525,7 +2544,7 @@
                 const questions = state.quizzes[course.id] || [];
                 if (questions.length === 0) {
                     html +=
-                    `<div style="margin:8px 0;color:var(--text-light);">${course.title}: No questions yet.</div>`;
+                        `<div style="margin:8px 0;color:var(--text-light);">${course.title}: No questions yet.</div>`;
                     return;
                 }
                 html += `<div style="margin:12px 0 8px;font-weight:600;color:${course.color};">${course.title}</div>`;
@@ -2573,6 +2592,7 @@
             document.getElementById('adminQuizOpt3').value = '';
             renderAdminQuizList();
             renderAdminStats();
+            trackEvent('add_quiz_question', { course: courseId });
             showToast('Quiz question added!', 'success');
         }
 
@@ -2583,13 +2603,14 @@
                 saveState();
                 renderAdminQuizList();
                 renderAdminStats();
+                trackEvent('delete_quiz_question', { course: courseId });
                 showToast('Question deleted', 'success');
             }
         }
 
-        // =====================================================================
-        // COURSES RENDER
-        // =====================================================================
+        // ================================================================
+        // 10. COURSES
+        // ================================================================
         function renderPreviewCourses() {
             const container = document.getElementById('previewCourses');
             container.innerHTML = state.courses.map(c => courseCardHTML(c, true)).join('');
@@ -2607,7 +2628,6 @@
             const total = course.lessons.length;
             const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
             const enrolled = state.enrolled.includes(course.id);
-            const allDone = total > 0 && completed === total;
             const isCompleted = state.completedCourses && state.completedCourses.includes(course.id);
 
             return `
@@ -2622,7 +2642,6 @@
                         <h3>${course.title}</h3>
                         <p>${total} lessons · ${completed} completed</p>
                         ${isCompleted ? '<span class="course-badge badge-complete">🎓 Certified</span>' : ''}
-                        ${allDone && enrolled && !isCompleted ? '<span class="course-badge badge-complete">✅ Done</span>' : ''}
                         ${!enrolled ? '<span class="course-badge badge-locked">🔒 Not enrolled</span>' : ''}
                         <div class="meta">
                             <span>${enrolled ? pct + '%' : 'Not enrolled'}</span>
@@ -2653,6 +2672,7 @@
                     }
                 }
                 saveState();
+                trackEvent('enroll_course', { course_id: courseId });
                 showToast('Enrolled in ' + course.title + '!', 'success');
             }
             state.currentCourse = courseId;
@@ -2756,6 +2776,7 @@
                     window._currentWatch = { courseId, idx };
                 }
                 player.scrollIntoView({ behavior: 'smooth' });
+                trackEvent('watch_video', { course: courseId, lesson: idx });
             }
         }
 
@@ -2764,11 +2785,12 @@
             if (courseId === undefined || idx === undefined) return;
             if (!state.watchedLessons[courseId]) {
                 state.watchedLessons[courseId] = new Array(state.courses.find(c => c.id === courseId).lessons.length).fill(
-                false);
+                    false);
             }
             state.watchedLessons[courseId][idx] = true;
             saveState();
             renderCourseDetail(courseId);
+            trackEvent('watched_video', { course: courseId, lesson: idx });
             showToast('✅ Lesson marked as watched! You can now complete it.', 'success');
             closeVideo();
         }
@@ -2789,6 +2811,8 @@
             }
             state.progress[courseId][idx] = true;
             saveState();
+            trackEvent('complete_lesson', { course: courseId, lesson: idx });
+
             const course = state.courses.find(c => c.id === courseId);
             if (course) {
                 const allDone = state.progress[courseId].every(Boolean);
@@ -2798,6 +2822,7 @@
                         if (!state.completedCourses.includes(courseId)) {
                             state.completedCourses.push(courseId);
                             saveState();
+                            trackEvent('course_completed', { course: courseId });
                             showToast('🎓 Course completed! You earned a certificate!', 'success');
                         }
                     } else {
@@ -2820,9 +2845,9 @@
             }
         }
 
-        // =====================================================================
-        // DASHBOARD
-        // =====================================================================
+        // ================================================================
+        // 11. DASHBOARD
+        // ================================================================
         function updateDashboard() {
             if (!state.user) {
                 document.getElementById('dashUserName').textContent = 'Guest';
@@ -2871,15 +2896,16 @@
                 }
             });
             if (enrolled === 0) {
-                html += `<p style="color:var(--text-light);">You haven't enrolled in any courses yet. <a href="#" onclick="navigateTo('courses')" style="color:var(--primary);">Browse courses →</a></p>`;
+                html +=
+                    `<p style="color:var(--text-light);">You haven't enrolled in any courses yet. <a href="#" onclick="navigateTo('courses')" style="color:var(--primary);">Browse courses →</a></p>`;
             }
             html += `</div>`;
             body.innerHTML = html;
         }
 
-        // =====================================================================
-        // QUIZ
-        // =====================================================================
+        // ================================================================
+        // 12. QUIZ
+        // ================================================================
         function checkQuizAccess() {
             const loginRequired = document.getElementById('quizLoginRequired');
             const quizSelection = document.getElementById('quizSelection');
@@ -2937,6 +2963,7 @@
             document.getElementById('quizResult').classList.add('hidden');
 
             renderQuizQuestion(0);
+            trackEvent('start_quiz', { course: courseId });
         }
 
         function renderQuizQuestion(idx) {
@@ -3020,6 +3047,7 @@
             if (passed) {
                 if (!state.quizScores) state.quizScores = {};
                 state.quizScores[state.currentQuiz] = pct;
+                trackEvent('quiz_passed', { course: state.currentQuiz, score: pct });
                 const course = state.courses.find(c => c.id === state.currentQuiz);
                 if (course) {
                     const prog = state.progress[course.id] || [];
@@ -3027,11 +3055,14 @@
                     if (allDone && state.enrolled.includes(course.id)) {
                         if (!state.completedCourses.includes(course.id)) {
                             state.completedCourses.push(course.id);
+                            trackEvent('course_completed', { course: course.id });
                             showToast('🎓 Course completed! You earned a certificate!', 'success');
                         }
                     }
                 }
                 saveState();
+            } else {
+                trackEvent('quiz_failed', { course: state.currentQuiz, score: pct });
             }
 
             document.getElementById('quizArea').classList.add('hidden');
@@ -3058,9 +3089,9 @@
             renderPreviewCourses();
         }
 
-        // =====================================================================
-        // NOTES
-        // =====================================================================
+        // ================================================================
+        // 13. NOTES
+        // ================================================================
         function renderNotes() {
             const grid = document.getElementById('notesGrid');
             if (!state.notes || state.notes.length === 0) {
@@ -3093,6 +3124,7 @@
             document.getElementById('noteTitle').value = '';
             document.getElementById('noteContent').value = '';
             renderNotes();
+            trackEvent('create_note');
             showToast('Note saved successfully!', 'success');
         }
 
@@ -3101,6 +3133,7 @@
             state.notes.splice(idx, 1);
             saveState();
             renderNotes();
+            trackEvent('delete_note');
             showToast('Note deleted', 'success');
         }
 
@@ -3110,9 +3143,9 @@
             return div.innerHTML;
         }
 
-        // =====================================================================
-        // CERTIFICATES
-        // =====================================================================
+        // ================================================================
+        // 14. CERTIFICATES
+        // ================================================================
         function renderCertificates() {
             const container = document.getElementById('certificatesContainer');
             if (!state.user) {
@@ -3127,9 +3160,7 @@
                 return;
             }
 
-            let hasCertificates = false;
             let html = '';
-
             state.courses.forEach(course => {
                 const isCompleted = state.completedCourses && state.completedCourses.includes(course.id);
                 const prog = state.progress[course.id] || [];
@@ -3143,13 +3174,6 @@
                 const canEarn = enrolled && allLessonsDone && quizPassed;
                 const isEarned = isCompleted;
 
-                if (isEarned) hasCertificates = true;
-
-                const statusIcon = isEarned ? '🎓' : (canEarn ? '✅' : '🔒');
-                const statusText = isEarned ? 'Certificate Earned!' :
-                    (canEarn ? 'Ready to claim!' : (enrolled ? 'In progress...' : 'Not enrolled'));
-                const statusColor = isEarned ? '#22c55e' : (canEarn ? '#f59e0b' : '#ef4444');
-
                 html += `
                     <div class="cert-card">
                         <div class="cert-header" style="background:${isEarned ? 'var(--gradient)' : 'var(--bg)'};color:${isEarned ? '#fff' : 'var(--text)'};">
@@ -3159,7 +3183,7 @@
                         <div class="cert-body">
                             <div class="status">
                                 <span class="dot ${isEarned ? 'unlocked' : 'locked'}"></span>
-                                <span>${statusText}</span>
+                                <span>${isEarned ? 'Certificate Earned!' : (canEarn ? 'Ready to claim!' : (enrolled ? 'In progress...' : 'Not enrolled'))}</span>
                             </div>
                             <div class="progress-details">
                                 <span>📚 ${done}/${total} lessons</span>
@@ -3178,7 +3202,7 @@
                 `;
             });
 
-            if (!hasCertificates && state.user) {
+            if (!state.completedCourses || state.completedCourses.length === 0) {
                 html += `
                     <div style="text-align:center;padding:40px 20px;background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);grid-column:1/-1;">
                         <i class="fas fa-award" style="font-size:3rem;color:var(--text-light);"></i>
@@ -3206,6 +3230,7 @@
             if (!state.completedCourses.includes(courseId)) {
                 state.completedCourses.push(courseId);
                 saveState();
+                trackEvent('certificate_earned', { course: courseId });
                 showToast('🎓 Certificate earned for ' + course.title + '!', 'success');
                 renderCertificates();
                 updateDashboard();
@@ -3231,7 +3256,7 @@
             nameEl.textContent = state.user ? state.user.name : 'Student';
             courseEl.textContent = course.title;
             const certId = 'KT-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9999)).padStart(4,
-            '0');
+                '0');
             idEl.textContent = certId;
             dateEl.textContent = 'Issued: ' + new Date().toLocaleDateString('en-US', {
                 year: 'numeric',
@@ -3241,6 +3266,7 @@
 
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
+            trackEvent('view_certificate', { course: courseId });
         }
 
         function closeCertViewer() {
@@ -3305,21 +3331,22 @@
                     </body></html>
                 `);
                 win.document.close();
+                trackEvent('download_certificate', { course: course });
             }
         }
 
-        // =====================================================================
-        // HERO STATS
-        // =====================================================================
+        // ================================================================
+        // 15. HERO STATS
+        // ================================================================
         function updateHeroStats() {
             const totalLessons = state.courses.reduce((acc, c) => acc + c.lessons.length, 0);
             document.getElementById('heroCoursesCount').textContent = state.courses.length;
             document.getElementById('heroLessonsCount').textContent = totalLessons;
         }
 
-        // =====================================================================
-        // TOAST
-        // =====================================================================
+        // ================================================================
+        // 16. TOAST
+        // ================================================================
         let toastTimeout;
 
         function showToast(msg, type = 'success') {
@@ -3335,9 +3362,9 @@
             }, 3500);
         }
 
-        // =====================================================================
-        // EVENT LISTENERS
-        // =====================================================================
+        // ================================================================
+        // 17. EVENT LISTENERS
+        // ================================================================
         function setupEventListeners() {
             document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
@@ -3400,7 +3427,7 @@
             document.querySelectorAll('#dashSidebar nav button[data-dash]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('#dashSidebar nav button').forEach(b => b.classList.remove(
-                    'active'));
+                        'active'));
                     btn.classList.add('active');
                     const view = btn.dataset.dash;
                     if (view === 'overview') {
@@ -3440,9 +3467,41 @@
             });
         }
 
-        // =====================================================================
-        // START
-        // =====================================================================
+        // ================================================================
+        // 18. INIT
+        // ================================================================
+        async function init() {
+            await loadState();
+
+            state.courses.forEach(c => {
+                if (!state.progress[c.id]) {
+                    state.progress[c.id] = new Array(c.lessons.length).fill(false);
+                }
+                if (!state.watchedLessons[c.id]) {
+                    state.watchedLessons[c.id] = new Array(c.lessons.length).fill(false);
+                }
+            });
+
+            applyTheme();
+            renderPreviewCourses();
+            renderAllCourses();
+            renderNotes();
+            updateDashboard();
+            renderCertificates();
+            setupEventListeners();
+            updateNavAuth();
+            renderQuizSelection();
+            updateAdminUI();
+            updateHeroStats();
+            checkQuizAccess();
+            navigateTo('landing');
+            checkAdminStatus();
+
+            if (firebaseEnabled) {
+                showToast('🌐 Cloud sync active — admin content shared across devices!', 'success');
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
